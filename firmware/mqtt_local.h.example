@@ -1,0 +1,8 @@
+#pragma once
+// Copy into the Wokwi project as mqtt_local.h. Use a private project.
+#define PARKING_USE_MQTT 1
+#define PARKING_MQTT_HOST "host.wokwi.internal"
+#define PARKING_MQTT_PORT 1883
+#define PARKING_MQTT_PASSWORD "REPLACE_WITH_THIS_DEVICES_PRIVATE_PASSWORD"
+// Optional alternative time source reachable through the private gateway:
+// #define PARKING_NTP_SERVER "pool.ntp.org"

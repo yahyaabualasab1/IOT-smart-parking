@@ -1,0 +1,169 @@
+{
+  "version": 1,
+  "author": "Smart Parking",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-esp32-devkit-v1", "id": "esp", "top": 80, "left": -150, "attrs": {} },
+    {
+      "type": "wokwi-hc-sr04",
+      "id": "sensor1",
+      "top": -142.5,
+      "left": 63.1,
+      "attrs": { "distance": "8" }
+    },
+    { "type": "wokwi-led", "id": "red1", "top": -47, "left": 80, "attrs": { "color": "red" } },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1red",
+      "top": 20,
+      "left": 60,
+      "attrs": { "value": "330" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "green1",
+      "top": -47,
+      "left": 175,
+      "attrs": { "color": "green" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1green",
+      "top": 20,
+      "left": 155,
+      "attrs": { "value": "330" }
+    },
+    {
+      "type": "wokwi-hc-sr04",
+      "id": "sensor2",
+      "top": -140,
+      "left": 330,
+      "attrs": { "distance": "2" }
+    },
+    { "type": "wokwi-led", "id": "red2", "top": -47, "left": 350, "attrs": { "color": "red" } },
+    {
+      "type": "wokwi-resistor",
+      "id": "r2red",
+      "top": 20,
+      "left": 330,
+      "attrs": { "value": "330" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "green2",
+      "top": -47,
+      "left": 445,
+      "attrs": { "color": "green" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r2green",
+      "top": 20,
+      "left": 425,
+      "attrs": { "value": "330" }
+    },
+    {
+      "type": "wokwi-hc-sr04",
+      "id": "sensor3",
+      "top": 120,
+      "left": 60,
+      "attrs": { "distance": "40" }
+    },
+    { "type": "wokwi-led", "id": "red3", "top": 213, "left": 80, "attrs": { "color": "red" } },
+    {
+      "type": "wokwi-resistor",
+      "id": "r3red",
+      "top": 280,
+      "left": 60,
+      "attrs": { "value": "330" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "green3",
+      "top": 213,
+      "left": 175,
+      "attrs": { "color": "green" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r3green",
+      "top": 280,
+      "left": 155,
+      "attrs": { "value": "330" }
+    },
+    {
+      "type": "wokwi-hc-sr04",
+      "id": "sensor4",
+      "top": 120,
+      "left": 330,
+      "attrs": { "distance": "40" }
+    },
+    { "type": "wokwi-led", "id": "red4", "top": 213, "left": 350, "attrs": { "color": "red" } },
+    {
+      "type": "wokwi-resistor",
+      "id": "r4red",
+      "top": 280,
+      "left": 330,
+      "attrs": { "value": "330" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "green4",
+      "top": 213,
+      "left": 445,
+      "attrs": { "color": "green" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r4green",
+      "top": 280,
+      "left": 425,
+      "attrs": { "value": "330" }
+    }
+  ],
+  "connections": [
+    [ "esp:TX0", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX0", "$serialMonitor:TX", "", [] ],
+    [ "esp:VIN", "sensor1:VCC", "red", [] ],
+    [ "esp:GND.2", "sensor1:GND", "black", [] ],
+    [ "esp:RX2", "sensor1:TRIG", "green", [] ],
+    [ "esp:D34", "sensor1:ECHO", "blue", [] ],
+    [ "esp:D23", "r1red:1", "red", [] ],
+    [ "r1red:2", "red1:A", "red", [] ],
+    [ "red1:C", "esp:GND.1", "black", [] ],
+    [ "esp:D25", "r1green:1", "green", [] ],
+    [ "r1green:2", "green1:A", "green", [] ],
+    [ "green1:C", "esp:GND.1", "black", [] ],
+    [ "esp:VIN", "sensor2:VCC", "red", [] ],
+    [ "esp:GND.2", "sensor2:GND", "black", [] ],
+    [ "esp:D18", "sensor2:TRIG", "green", [] ],
+    [ "esp:D35", "sensor2:ECHO", "blue", [] ],
+    [ "esp:D26", "r2red:1", "red", [] ],
+    [ "r2red:2", "red2:A", "red", [] ],
+    [ "red2:C", "esp:GND.1", "black", [] ],
+    [ "esp:D27", "r2green:1", "green", [] ],
+    [ "r2green:2", "green2:A", "green", [] ],
+    [ "green2:C", "esp:GND.1", "black", [] ],
+    [ "esp:VIN", "sensor3:VCC", "red", [] ],
+    [ "esp:GND.2", "sensor3:GND", "black", [] ],
+    [ "esp:D21", "sensor3:TRIG", "green", [] ],
+    [ "esp:VP", "sensor3:ECHO", "blue", [] ],
+    [ "esp:D33", "r3red:1", "red", [] ],
+    [ "r3red:2", "red3:A", "red", [] ],
+    [ "red3:C", "esp:GND.1", "black", [] ],
+    [ "esp:D22", "r3green:1", "green", [] ],
+    [ "r3green:2", "green3:A", "green", [] ],
+    [ "green3:C", "esp:GND.1", "black", [] ],
+    [ "esp:VIN", "sensor4:VCC", "red", [] ],
+    [ "esp:GND.2", "sensor4:GND", "black", [] ],
+    [ "esp:D32", "sensor4:TRIG", "green", [] ],
+    [ "esp:VN", "sensor4:ECHO", "blue", [] ],
+    [ "esp:D13", "r4red:1", "red", [] ],
+    [ "r4red:2", "red4:A", "red", [] ],
+    [ "red4:C", "esp:GND.1", "black", [] ],
+    [ "esp:D14", "r4green:1", "green", [] ],
+    [ "r4green:2", "green4:A", "green", [] ],
+    [ "green4:C", "esp:GND.1", "black", [] ]
+  ],
+  "dependencies": {}
+}

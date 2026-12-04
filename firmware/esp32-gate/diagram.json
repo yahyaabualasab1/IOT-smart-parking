@@ -1,0 +1,88 @@
+{
+  "version": 1,
+  "author": "Smart Parking",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "wokwi-esp32-devkit-v1",
+      "id": "esp",
+      "top": 10,
+      "left": 0,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-servo",
+      "id": "entrance",
+      "top": -65,
+      "left": 240,
+      "attrs": {
+        "horn": "single",
+        "hornColor": "#d97706"
+      }
+    },
+    {
+      "type": "wokwi-servo",
+      "id": "exit",
+      "top": 130,
+      "left": 240,
+      "attrs": {
+        "horn": "single",
+        "hornColor": "#2563eb"
+      }
+    }
+  ],
+  "connections": [
+    [
+      "esp:TX0",
+      "$serialMonitor:RX",
+      "",
+      []
+    ],
+    [
+      "esp:RX0",
+      "$serialMonitor:TX",
+      "",
+      []
+    ],
+    [
+      "esp:D18",
+      "entrance:PWM",
+      "orange",
+      []
+    ],
+    [
+      "esp:D19",
+      "exit:PWM",
+      "blue",
+      []
+    ],
+    [
+      "esp:VIN",
+      "entrance:V+",
+      "red",
+      []
+    ],
+    [
+      "esp:VIN",
+      "exit:V+",
+      "red",
+      []
+    ],
+    [
+      "esp:GND.1",
+      "entrance:GND",
+      "black",
+      []
+    ],
+    [
+      "esp:GND.2",
+      "exit:GND",
+      "black",
+      []
+    ]
+  ],
+  "serialMonitor": {
+    "display": "always",
+    "newline": "lf"
+  }
+}

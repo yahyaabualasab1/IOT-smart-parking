@@ -1,0 +1,20 @@
+user parking-backend
+topic read parking/v1/spaces/+/telemetry
+topic read parking/v1/gates/+/ack
+topic read parking/v1/devices/+/status
+topic write parking/v1/spaces/+/led/set
+topic write parking/v1/gates/+/commands
+
+user park-01
+topic write parking/v1/spaces/P1/telemetry
+topic write parking/v1/spaces/P2/telemetry
+topic write parking/v1/spaces/P3/telemetry
+topic write parking/v1/spaces/P4/telemetry
+topic write parking/v1/devices/park-01/status
+topic read parking/v1/spaces/+/led/set
+
+user gate-01
+topic write parking/v1/gates/entrance/ack
+topic write parking/v1/gates/exit/ack
+topic write parking/v1/devices/gate-01/status
+topic read parking/v1/gates/+/commands

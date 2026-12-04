@@ -1,0 +1,21 @@
+**/.venv/
+**/__pycache__/
+**/.pytest_cache/
+**/pytest-cache-files-*/
+**/.env
+**/.env.*
+!**/.env.example
+backend/*.db
+backend/*.db-*
+backend/backups/
+backend/.mqtt-dev/
+firmware/**/mqtt_local.h
+frontend/node_modules/
+frontend/dist/
+frontend/.hallmark/screenshots/
+frontend/.hallmark/shots/
+
+# Local build and design artifacts
+frontend/dist/
+**/.hallmark/
+

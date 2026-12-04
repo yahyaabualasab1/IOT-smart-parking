@@ -1,0 +1,44 @@
+[
+  {
+    "file": "frontal.jpg",
+    "plate_in_image": "AB1234",
+    "expected": "AB1234",
+    "description": "Clear, frontal white plate"
+  },
+  {
+    "file": "alternate.jpg",
+    "plate_in_image": "73K5291",
+    "expected": "73K5291",
+    "description": "Different text on a pale yellow plate"
+  },
+  {
+    "file": "angled.jpg",
+    "plate_in_image": "ZX4821",
+    "expected": "ZX4821",
+    "description": "Perspective skew"
+  },
+  {
+    "file": "low_light.jpg",
+    "plate_in_image": "MN7256",
+    "expected": "MN7256",
+    "description": "Reduced exposure and slight sensor noise"
+  },
+  {
+    "file": "blurred.jpg",
+    "plate_in_image": "CF6920",
+    "expected": "CF6920",
+    "description": "Moderate motion blur"
+  },
+  {
+    "file": "unreadable.jpg",
+    "plate_in_image": "QP5826",
+    "expected": null,
+    "description": "Severe blur, expected rejection"
+  },
+  {
+    "file": "no_plate.jpg",
+    "plate_in_image": null,
+    "expected": null,
+    "description": "Vehicle scene with an empty plate position"
+  }
+]

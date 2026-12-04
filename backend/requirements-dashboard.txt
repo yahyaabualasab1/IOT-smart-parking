@@ -1,0 +1,2 @@
+-r requirements-mqtt.txt
+websockets>=15,<17

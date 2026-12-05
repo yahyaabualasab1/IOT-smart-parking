@@ -1,0 +1,67 @@
+{
+  "spaces": [
+    [
+      "P1",
+      "ultrasonic-1",
+      "UNKNOWN",
+      "ACTIVE",
+      null,
+      "2026-10-16 17:58:04.242997"
+    ],
+    [
+      "P2",
+      "ultrasonic-2",
+      "UNKNOWN",
+      "ACTIVE",
+      null,
+      "2026-10-16 17:58:04.242997"
+    ],
+    [
+      "P3",
+      "ultrasonic-3",
+      "UNKNOWN",
+      "ACTIVE",
+      null,
+      "2026-10-16 17:58:04.242997"
+    ],
+    [
+      "P4",
+      "ultrasonic-4",
+      "UNKNOWN",
+      "ACTIVE",
+      null,
+      "2026-10-16 17:58:04.242997"
+    ],
+    [
+      "P5",
+      "ultrasonic-5",
+      "UNKNOWN",
+      "ACTIVE",
+      null,
+      "2026-10-16 17:58:04.242997"
+    ],
+    [
+      "P6",
+      "ultrasonic-6",
+      "UNKNOWN",
+      "ACTIVE",
+      null,
+      "2026-10-16 17:58:04.242997"
+    ]
+  ],
+  "ddl": [
+    [
+      "CREATE TABLE alembic_version (\n\tversion_num VARCHAR(32) NOT NULL, \n\tCONSTRAINT alembic_version_pkc PRIMARY KEY (version_num)\n)"
+    ],
+    [
+      "CREATE TABLE parking_sessions (\n\tid VARCHAR(36) NOT NULL, \n\tvehicle_id INTEGER NOT NULL, \n\tspace_id VARCHAR(10) NOT NULL, \n\tstatus VARCHAR(13) NOT NULL, \n\tauthorized_at DATETIME NOT NULL, \n\tentry_at DATETIME, \n\texit_at DATETIME, \n\tparking_duration INTEGER, \n\tfee NUMERIC(10, 2), \n\tPRIMARY KEY (id), \n\tCONSTRAINT ck_session_duration CHECK (parking_duration IS NULL OR parking_duration >= 0), \n\tCONSTRAINT ck_session_fee CHECK (fee IS NULL OR fee >= 0), \n\tFOREIGN KEY(vehicle_id) REFERENCES vehicles (id) ON DELETE RESTRICT, \n\tFOREIGN KEY(space_id) REFERENCES parking_spaces (id) ON DELETE RESTRICT, \n\tCONSTRAINT session_status CHECK (status IN ('PENDING_ENTRY', 'ACTIVE', 'PENDING_EXIT', 'COMPLETED', 'CANCELLED', 'EXCEPTION'))\n)"
+    ],
+    [
+      "CREATE TABLE parking_spaces (\n\tid VARCHAR(10) NOT NULL, \n\tsensor_id VARCHAR(50) NOT NULL, \n\tsensor_status VARCHAR(20) NOT NULL, \n\toperational_status VARCHAR(20) NOT NULL, \n\tlast_seen_at DATETIME, \n\tupdated_at DATETIME NOT NULL, \n\tPRIMARY KEY (id), \n\tUNIQUE (sensor_id)\n)"
+    ],
+    [
+      "CREATE TABLE vehicles (\n\tid INTEGER NOT NULL, \n\tplate_number VARCHAR(20) NOT NULL, \n\tcreated_at DATETIME NOT NULL, \n\tPRIMARY KEY (id), \n\tCONSTRAINT ck_vehicles_normalized_plate CHECK (length(plate_number) BETWEEN 1 AND 20 AND plate_number NOT GLOB '*[^A-Z0-9]*'), \n\tUNIQUE (plate_number)\n)"
+    ]
+  ],
+  "revision": "0002_vehicles_sessions"
+}

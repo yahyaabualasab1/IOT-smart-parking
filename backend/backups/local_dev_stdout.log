@@ -1,0 +1,43 @@
+INFO:     127.0.0.1:50407 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50408 - "GET /openapi.json HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50409 - "GET /api/v1/auth/me HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:50410 - "GET /api/v1/auth/me HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:50411 - "GET /api/v1/auth/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50412 - "GET /api/v1/admin/exceptions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50413 - "GET /api/v1/vehicles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50414 - "POST /api/v1/entry/authorize HTTP/1.1" 409 Conflict
+INFO:     127.0.0.1:50415 - "POST /api/v1/entry/confirm HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:50416 - "GET /api/v1/gates/entrance/commands/pending HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50417 - "PUT /api/v1/simulate/spaces/NO_SUCH_SPACE/sensor HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:50418 - "GET /api/v1/auth/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50419 - "GET /api/v1/admin/exceptions HTTP/1.1" 403 Forbidden
+INFO:     127.0.0.1:50420 - "GET /api/v1/vehicles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50421 - "POST /api/v1/entry/authorize HTTP/1.1" 409 Conflict
+INFO:     127.0.0.1:50422 - "POST /api/v1/entry/confirm HTTP/1.1" 403 Forbidden
+INFO:     127.0.0.1:50423 - "GET /api/v1/gates/entrance/commands/pending HTTP/1.1" 403 Forbidden
+INFO:     127.0.0.1:50424 - "PUT /api/v1/simulate/spaces/NO_SUCH_SPACE/sensor HTTP/1.1" 403 Forbidden
+INFO:     127.0.0.1:50425 - "GET /api/v1/auth/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50426 - "GET /api/v1/admin/exceptions HTTP/1.1" 403 Forbidden
+INFO:     127.0.0.1:50427 - "GET /api/v1/vehicles HTTP/1.1" 403 Forbidden
+INFO:     127.0.0.1:50428 - "POST /api/v1/entry/authorize HTTP/1.1" 403 Forbidden
+INFO:     127.0.0.1:50429 - "POST /api/v1/entry/confirm HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:50430 - "GET /api/v1/gates/entrance/commands/pending HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50431 - "PUT /api/v1/simulate/spaces/NO_SUCH_SPACE/sensor HTTP/1.1" 403 Forbidden
+INFO:     127.0.0.1:50432 - "GET /api/v1/auth/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50433 - "GET /api/v1/admin/exceptions HTTP/1.1" 403 Forbidden
+INFO:     127.0.0.1:50434 - "GET /api/v1/vehicles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50435 - "POST /api/v1/entry/authorize HTTP/1.1" 403 Forbidden
+INFO:     127.0.0.1:50436 - "POST /api/v1/entry/confirm HTTP/1.1" 403 Forbidden
+INFO:     127.0.0.1:50437 - "GET /api/v1/gates/entrance/commands/pending HTTP/1.1" 403 Forbidden
+INFO:     127.0.0.1:50438 - "PUT /api/v1/simulate/spaces/NO_SUCH_SPACE/sensor HTTP/1.1" 403 Forbidden
+INFO:     127.0.0.1:50439 - "PUT /api/v1/simulate/spaces/P1/sensor HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50440 - "GET /api/v1/parking/availability HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58343 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65194 - "GET /health?utm_source=chatgpt.com HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61597 - "GET /health?utm_source=chatgpt.com HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61597 - "GET /health?utm_source=chatgpt.com HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61597 - "GET /health?utm_source=chatgpt.com HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53241 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53241 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56461 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51504 - "GET / HTTP/1.1" 200 OK

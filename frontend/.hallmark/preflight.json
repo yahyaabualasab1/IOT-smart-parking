@@ -1,0 +1,10 @@
+{
+  "scanned": "2026-11-28",
+  "findings": {
+    "frontend": "Empty directory before Phase 5. No prior design system or framework.",
+    "material": "Existing authenticated FastAPI records and four real configured spaces. No product photography is required.",
+    "audience": "University project operators, administrators, and viewers."
+  },
+  "preserve": ["Parking authorization", "MQTT and camera flows", "Backend roles"],
+  "introduce": ["Dark navy operations shell", "Interactive live bay diagram", "Read-only tables and device evidence"]
+}

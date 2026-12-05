@@ -1,0 +1,28 @@
+[
+ {
+  "scope": "app",
+  "shape": "app screen",
+  "theme": "console",
+  "axes": "dark/grotesk-sans/chromatic-amber",
+  "hero": "none",
+  "nav": "operations top bar",
+  "footer": "two-line operational context",
+  "imagery": "real four-bay diagram",
+  "photos": [],
+  "signature": "four live parking bays separating logical and physical state",
+  "entry": "dark-navy-smart-parking-e98a",
+  "fingerprint": "four parking bays and real event trail",
+  "sections": [
+   "overview",
+   "parking",
+   "gates",
+   "vehicles",
+   "sessions",
+   "devices"
+  ],
+  "waived": [],
+  "prompt": "Phase 5 Smart Parking Dashboard",
+  "date": "2026-11-28",
+  "mode": "build"
+ }
+]

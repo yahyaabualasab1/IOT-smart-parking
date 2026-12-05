@@ -1,0 +1,54 @@
+{
+  "sha256": "fa028d2be0d537308d18c6532474d863fb3de1d17f08a396eda8e0946d7b9a01",
+  "spaces": [
+    [
+      "P1",
+      "ultrasonic-1",
+      "UNKNOWN",
+      "ACTIVE",
+      null,
+      "2026-10-16 17:58:04.242997"
+    ],
+    [
+      "P2",
+      "ultrasonic-2",
+      "UNKNOWN",
+      "ACTIVE",
+      null,
+      "2026-10-16 17:58:04.242997"
+    ],
+    [
+      "P3",
+      "ultrasonic-3",
+      "UNKNOWN",
+      "ACTIVE",
+      null,
+      "2026-10-16 17:58:04.242997"
+    ],
+    [
+      "P4",
+      "ultrasonic-4",
+      "UNKNOWN",
+      "ACTIVE",
+      null,
+      "2026-10-16 17:58:04.242997"
+    ],
+    [
+      "P5",
+      "ultrasonic-5",
+      "UNKNOWN",
+      "ACTIVE",
+      null,
+      "2026-10-16 17:58:04.242997"
+    ],
+    [
+      "P6",
+      "ultrasonic-6",
+      "UNKNOWN",
+      "ACTIVE",
+      null,
+      "2026-10-16 17:58:04.242997"
+    ]
+  ],
+  "revision": "0003_backend_hardening"
+}

@@ -1,0 +1,94 @@
+{
+  "parking_spaces": {
+    "columns": [
+      "id",
+      "sensor_id",
+      "sensor_status",
+      "operational_status",
+      "last_seen_at",
+      "updated_at"
+    ],
+    "rows": [
+      [
+        "P1",
+        "ultrasonic-1",
+        "UNKNOWN",
+        "ACTIVE",
+        null,
+        "2026-10-16 17:58:04.242997"
+      ],
+      [
+        "P2",
+        "ultrasonic-2",
+        "UNKNOWN",
+        "ACTIVE",
+        null,
+        "2026-10-16 17:58:04.242997"
+      ],
+      [
+        "P3",
+        "ultrasonic-3",
+        "UNKNOWN",
+        "ACTIVE",
+        null,
+        "2026-10-16 17:58:04.242997"
+      ],
+      [
+        "P4",
+        "ultrasonic-4",
+        "UNKNOWN",
+        "ACTIVE",
+        null,
+        "2026-10-16 17:58:04.242997"
+      ],
+      [
+        "P5",
+        "ultrasonic-5",
+        "UNKNOWN",
+        "ACTIVE",
+        null,
+        "2026-10-16 17:58:04.242997"
+      ],
+      [
+        "P6",
+        "ultrasonic-6",
+        "UNKNOWN",
+        "ACTIVE",
+        null,
+        "2026-10-16 17:58:04.242997"
+      ]
+    ]
+  },
+  "vehicles": {
+    "columns": [
+      "id",
+      "plate_number",
+      "created_at"
+    ],
+    "rows": []
+  },
+  "parking_sessions": {
+    "columns": [
+      "id",
+      "vehicle_id",
+      "space_id",
+      "status",
+      "authorized_at",
+      "entry_at",
+      "exit_at",
+      "parking_duration",
+      "fee"
+    ],
+    "rows": []
+  },
+  "alembic_version": {
+    "columns": [
+      "version_num"
+    ],
+    "rows": [
+      [
+        "0002_vehicles_sessions"
+      ]
+    ]
+  }
+}

@@ -123,22 +123,25 @@ export function Fields({ rows }: { rows: [string, ReactNode][] }) {
 
 export function gateTitle(id: string) { return id === 'entrance' ? 'Entrance' : 'Exit' }
 
-export function GateRows({ gates, allowed, device, compact }: { gates: Gate[]; allowed: boolean; device?: Device; compact?: boolean }) {
+export function GateRows({ gates, allowed, device, compact, stale }: { stale?: boolean; gates: Gate[]; allowed: boolean; device?: Device; compact?: boolean }) {
   if (!gates.length) return <Empty title="No gates returned">Check the backend migration.</Empty>
   return <div className={compact ? 'gate-list' : 'gate-grid'}>
     {gates.map(gate => {
       const Icon = gate.id === 'entrance' ? ArrowDownToLine : ArrowUpFromLine
+      const monitored = gate.controller_state != null
+      const position = monitored && stale ? 'UNKNOWN' : gate.controller_state ?? gate.logical_state
       const commands: [string, ReactNode][] = [
         ['Pending command', gate.pending ? `${label(gate.pending.action)} until ${time(gate.pending.expires_at, true)}` : 'None'],
         ['Last acknowledgement', gate.acknowledgement ? `${label(gate.acknowledgement.action)} at ${time(gate.acknowledgement.at, true)}` : 'None recorded'],
       ]
       const rows = allowed ? commands : []
+      if (!compact && monitored) rows.push(['Backend command state', label(gate.logical_state)])
       if (!compact && allowed) rows.push(['Last recorded command event', time(gate.updated_at)])
-      if (!compact) rows.push(['Controller connection', <Status value={device?.state ?? 'unknown'} />],
-                             ['Last heartbeat', time(device?.last_seen_at)])
+      if (!compact) rows.push(['Controller connection', <Status value={stale ? 'stale' : device?.state ?? 'unknown'} />],
+                             [monitored ? 'Last USB response' : 'Last heartbeat', time(device?.last_seen_at, monitored)])
       return <section className={compact ? 'gate-record' : 'gate-record panel'} key={gate.id}>
-        <div className="gate-line"><h3><Icon size={18} aria-hidden="true" />{gateTitle(gate.id)} gate</h3><Status value={gate.logical_state} /></div>
-        {!compact && <p className="small-description">Commanded position. Physical position is unverified.</p>}
+        <div className="gate-line"><h3><Icon size={18} aria-hidden="true" />{gateTitle(gate.id)} gate</h3><Status value={position} /></div>
+        {!compact && <p className="small-description">{monitored ? 'USB controller report' : 'Commanded position'}. Physical position is unverified.</p>}
         {rows.length > 0 && <Fields rows={rows} />}
         {!allowed && <p className="small-description">Command details require an operator or administrator.</p>}
       </section>
@@ -163,7 +166,9 @@ export function DeviceRows({ devices, compact = false, stale = false, backendOff
       return <li key={device.id}>
         <Icon size={18} aria-hidden="true" />
         <div><strong>{deviceNames[device.id] ?? device.id}</strong>
-          {!compact && <small>{device.evidence === 'capture'
+          {!compact && <small>{device.probe === 'http' ? 'Last camera response ' + time(device.last_seen_at, true)
+            : device.probe === 'usb' ? 'Last USB response ' + time(device.last_seen_at, true)
+            : device.evidence === 'capture'
             ? `Last capture ${time(device.last_seen_at)}. Connection untracked.`
             : device.evidence === 'heartbeat' ? `Last heartbeat ${time(device.last_seen_at)}`
             : device.evidence === 'broker' ? 'Backend MQTT connection' : 'Dashboard API'}</small>}

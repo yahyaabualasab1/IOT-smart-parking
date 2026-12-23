@@ -1,0 +1,4 @@
+#pragma once
+// Copy into each camera sketch directory as wifi_private.h and configure locally.
+static const char* ssid = "";
+static const char* password = "";

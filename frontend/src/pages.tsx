@@ -26,8 +26,8 @@ export function Dashboard() {
         <ParkingMap spaces={data.spaces} />
         <section className="panel">
           <PanelHead title="Gate monitoring"><Link className="text-link" to="/gates">View gates</Link></PanelHead>
-          <GateRows gates={data.gates} allowed={data.gate_details_allowed} compact />
-          <p className="panel-note">Commanded positions. Physical positions are unverified.</p>
+          <GateRows stale={stale} gates={data.gates} allowed={data.gate_details_allowed} compact />
+          <p className="panel-note">{data.gates.some(g => g.controller_state != null) ? 'USB controller reports.' : 'Commanded positions.'} Physical positions are unverified.</p>
         </section>
         <section className="panel">
           <PanelHead title="Recent activity"><span className="small-description">Backend records</span></PanelHead>
@@ -88,7 +88,7 @@ export function Parking() {
 
 export function Gates() {
   return <OverviewPage title="Gate monitoring" description="Logical commands and acknowledgements for the entrance and exit.">
-    {data => <GateRows gates={data.gates} allowed={data.gate_details_allowed}
+    {(data, stale) => <GateRows stale={stale} gates={data.gates} allowed={data.gate_details_allowed}
       device={data.devices.find(device => device.id === 'gate-01')} />}
   </OverviewPage>
 }
@@ -139,6 +139,7 @@ export function Sessions({ review = false }: { review?: boolean }) {
 }
 
 function SessionRecords({ review, isAdmin }: { review: boolean; isAdmin: boolean }) {
+  const tiered = useOverview().data?.tiered_ils
   const sessions = useResource<Session[]>(review ? '/api/v1/admin/exceptions' : '/api/v1/sessions')
   const vehicles = useResource<Vehicle[]>('/api/v1/vehicles')
   const { params, set, reset } = useFilters()
@@ -152,7 +153,9 @@ function SessionRecords({ review, isAdmin }: { review: boolean; isAdmin: boolean
   const headings = ['Plate', 'Space', 'Status', 'Entry', 'Exit', 'Duration', 'Fee', ...(review ? ['Exception reported'] : [])]
   return <>
     <PageHeader title={review ? 'Session exceptions' : 'Parking sessions'}
-      description={review ? 'Administrator view of sessions that need reconciliation.' : 'Current and past visits, with duration and fees recorded by the backend.'}>
+      description={review ? 'Administrator view of sessions that need reconciliation.' : tiered
+        ? 'Each started hour counts in full. 1 hr ₪5 · 2 hrs ₪7 · 3 hrs ₪12 · +₪5 per additional hour.'
+        : 'Current and past visits, with duration and fees recorded by the backend.'}>
       {review ? <Link className="button" to="/sessions">All sessions</Link>
         : isAdmin && <Link className="button" to="/sessions/exceptions">Review exceptions</Link>}
       <Refresh />
@@ -182,7 +185,7 @@ function SessionRecords({ review, isAdmin }: { review: boolean; isAdmin: boolean
           <td data-label="Entry">{time(row.entry_at)}</td>
           <td data-label="Exit">{time(row.exit_at)}</td>
           <td data-label="Duration" className="measured">{duration(row.parking_duration)}</td>
-          <td data-label="Fee" className="measured">{row.fee ?? '—'}</td>
+          <td data-label="Fee" className="measured">{row.fee == null ? '—' : tiered ? `₪${row.fee.replace(/\.00$/, '')}` : row.fee}</td>
           {review && <td data-label="Exception reported">{time(row.exception_at)}</td>}
         </tr>)}</tbody>
       </table> : <Empty title={sessions.data.length ? 'No sessions match these filters' : review ? 'No exceptions recorded' : 'No parking sessions yet'}>

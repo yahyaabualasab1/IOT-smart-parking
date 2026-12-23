@@ -26,6 +26,7 @@ class GateEvent(BaseModel):
 class DashboardGate(BaseModel):
     id: str
     logical_state: str
+    controller_state: Literal["OPEN", "CLOSED", "UNKNOWN"] | None = None
     pending: GateEvent | None = None
     acknowledgement: GateEvent | None = None
     updated_at: datetime | None = None
@@ -35,6 +36,7 @@ class DashboardDevice(BaseModel):
     id: str
     state: Literal["online", "offline", "unknown", "stale"]
     last_seen_at: datetime | None = None
+    probe: Literal["usb", "http"] | None = None
     evidence: Literal["service", "broker", "heartbeat", "capture"]
 
 
@@ -54,4 +56,7 @@ class DashboardOverview(BaseModel):
     active_sessions: int
     gate_details_allowed: bool
     environment: str
+    tiered_ils: bool = False
+    bench_cycle: str | None = None
+    bench_frames: int | None = None
     device_mode: Literal["unknown", "simulated", "physical"]

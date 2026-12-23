@@ -1,2 +1,4 @@
 -r requirements-mqtt.txt
 websockets>=15,<17
+httpx>=0.28,<0.29
+pyserial==3.5

@@ -115,7 +115,11 @@ an authenticated caller with the wrong role gets `403`. No role can override
 availability rules, open-session uniqueness or physical reconciliation evidence.
 `GET /api/v1/auth/me` returns the authenticated principal name and role only.
 
-The optional fee is prorated per second after the grace period, rounded to two
+For the P1 demo set `PARKING_TIERED_ILS=true`. This overrides the hourly rate
+and grace period. The minimum is ₪5 through one hour inclusive. Up to two
+hours costs ₪7 total, then each additional started hour adds ₪5.
+
+With this option disabled, the optional fee is prorated per second after the grace period, rounded to two
 decimal places using `ROUND_HALF_UP`. For example, 3,660 seconds with a 60-second
 grace period at 12.00/hour costs 12.00. Currency is deployment-defined; no payment
 processing is implemented. The policy effective at confirmed exit is used once;

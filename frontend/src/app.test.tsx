@@ -111,6 +111,16 @@ describe('Smart Parking dashboard', () => {
     expect(await screen.findByRole('heading', { name: 'Parking map' })).toBeVisible()
   })
 
+  it('shows the USB report separately from historical commands', async () => {
+    data.gates[0].controller_state = 'OPEN'
+    Object.assign(data.devices[1], { probe: 'usb', state: 'online' })
+    open('/gates')
+    signIn()
+    expect(await screen.findByText('Open')).toBeVisible()
+    expect(screen.getByText('Last USB response')).toBeVisible()
+    expect(screen.getByText('Backend command state')).toBeVisible()
+  })
+
   it('shows offline devices and does not infer camera connectivity from a capture', async () => {
     open('/devices')
     signIn()
@@ -145,6 +155,14 @@ describe('Smart Parking dashboard', () => {
     expect(await screen.findByRole('heading', { name: 'Parking sessions' })).toBeVisible()
     expect(screen.queryByRole('link', { name: 'Review exceptions' })).not.toBeInTheDocument()
     expect(fetchMock.mock.calls.some(([path]) => path.endsWith('/exceptions'))).toBe(false)
+  })
+
+  it('shows the shekel tariff and the recorded amount without recalculating history', async () => {
+    data.tiered_ils = true
+    open('/sessions')
+    signIn()
+    expect(await screen.findByText(/2 hrs ₪7/)).toBeVisible()
+    expect(await screen.findByText('₪12.50')).toBeVisible()
   })
 
   it('shows server-provided fee and duration and filters plate records', async () => {

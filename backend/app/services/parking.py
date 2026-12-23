@@ -28,7 +28,7 @@ class ParkingService:
         self.settings = settings
         self.clock = clock
         self.sensor_freshness = sensor_freshness
-        self.pricing = PricingPolicy(settings.hourly_rate, settings.grace_seconds)
+        self.pricing = PricingPolicy(settings.hourly_rate, settings.grace_seconds, tiered_ils=settings.tiered_ils)
 
     def _now(self):
         return as_utc(self.clock())
@@ -151,10 +151,13 @@ class ParkingService:
                 session.status = SessionStatus.EXCEPTION
                 session.exception_at = now
                 raise ParkingError("INVALID_ENTRY_TIME", "Entry time is missing or in the future; reconciliation required", preserve_changes=True)
-            duration = int((now - as_utc(session.entry_at)).total_seconds())
+            elapsed = now - as_utc(session.entry_at)
+            duration = int(elapsed.total_seconds())
             session.exit_at = now
             session.parking_duration = duration
-            session.fee = self.pricing.calculate(duration)
+            # Preserve whole seconds in history, but charge even a fractional second over the hour.
+            billable = duration + int(self.pricing.tiered_ils and elapsed.microseconds > 0)
+            session.fee = self.pricing.calculate(billable)
             session.status = SessionStatus.COMPLETED
             return self._response(session)
 

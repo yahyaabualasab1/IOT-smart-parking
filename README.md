@@ -1,5 +1,9 @@
 # IoT Smart Parking
 
+For the physical P1 demo with two ESP32 cameras, USB controllers and shekel billing,
+start with the [P1 bench guide](docs/P1_RESUME.md). The automatic demo is for
+supervised testing with unloaded servo shafts only.
+
 A smart parking prototype that combines a live operations dashboard, a parking API, device messaging, and ESP32 firmware. It models parking availability and entry/exit workflows, with camera based number plate recognition and MQTT telemetry for connected devices.
 
 ## What is included

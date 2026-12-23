@@ -67,7 +67,7 @@ function useLiveTransport(token: string, signOut: (notice?: string) => void): Li
   }, [token, refresh, signOut])
 
   useEffect(() => {
-    const ticker = setInterval(refresh, mode === 'live' ? 15000 : 5000)
+    const ticker = setInterval(refresh, mode === 'live' ? 15000 : 2000)
     return () => clearInterval(ticker)
   }, [mode, refresh])
   return { mode, revision, refresh }

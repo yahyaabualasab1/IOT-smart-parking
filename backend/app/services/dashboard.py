@@ -101,7 +101,7 @@ def _activity(db, spaces):
     return sorted(visible, key=lambda event: (event.at, event.id), reverse=True)[:10]
 
 
-def overview(db, bridge, settings, role):
+def overview(db, bridge, settings, role, monitor=None):
     by_space = {}
     for session, plate in db.execute(select(ParkingSession, Vehicle.plate_number).join(Vehicle)
                                      .where(ParkingSession.status.in_(OPEN_SESSION_STATUSES))):
@@ -124,7 +124,10 @@ def overview(db, bridge, settings, role):
             status = "BLOCKED"
         spaces.append(DashboardSpace(**space.model_dump(), logical_status=status, session=by_space.get(space.id)))
     details = role in (Role.ADMIN, Role.OPERATOR)
-    return DashboardOverview(spaces=spaces, gates=_gates(db, details), devices=_devices(db, bridge, settings),
+    view = DashboardOverview(spaces=spaces, gates=_gates(db, details), devices=_devices(db, bridge, settings),
                              activity=_activity(db, spaces), active_sessions=len(by_space),
                              gate_details_allowed=details, environment=settings.environment,
-                             device_mode=settings.dashboard_device_mode)
+                             tiered_ils=settings.tiered_ils, device_mode=settings.dashboard_device_mode)
+    if monitor is not None:
+        monitor.apply(view)
+    return view

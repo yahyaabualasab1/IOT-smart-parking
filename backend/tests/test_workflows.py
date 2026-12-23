@@ -413,6 +413,26 @@ def test_settings_safe_defaults_and_validation(monkeypatch):
         Settings(hourly_rate="Infinity")
 
 
+@pytest.mark.parametrize("seconds,total", [
+    (0, 5), (1, 5), (1200, 5), (3600, 5), (3600.000001, 7), (3660, 7),
+    (7200, 7), (7201, 12), (10800, 12), (10801, 17), (18000, 22), (86401, 122),
+])
+def test_shekel_tariff_on_confirmed_exit(engine, clock, seconds, total, monkeypatch):
+    monkeypatch.setenv("PARKING_TIERED_ILS", "true")
+    with Session(engine) as db:
+        service = ParkingService(db, Settings.from_env(), clock)
+        service.update_sensor("P1", "EMPTY")
+        visit = service.authorize_entry("CAR1")
+        service.confirm_entry(visit.id, "CAR1")
+        service.authorize_exit("CAR1")
+        clock.advance(seconds)
+        completed = service.confirm_exit(visit.id, "CAR1")
+        assert completed.parking_duration == int(seconds)
+        assert completed.fee == Decimal(total)
+        clock.advance(3600)
+        assert service.confirm_exit(visit.id, "CAR1").fee == Decimal(total)
+
+
 def test_default_policy_stores_no_fee(engine, clock):
     with Session(engine) as db:
         service = ParkingService(db, Settings(), clock)

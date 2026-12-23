@@ -38,6 +38,7 @@ class Settings(BaseModel):
     model_config = ConfigDict(frozen=True)
     environment: Literal["development", "test", "production"] = "production"
     pending_entry_timeout_seconds: int = Field(default=300, gt=0)
+    tiered_ils: bool = False
     hourly_rate: Decimal | None = Field(default=None, ge=0, allow_inf_nan=False)
     grace_seconds: int = Field(default=0, ge=0)
     auth_principals: tuple[AuthPrincipalConfig, ...] = ()
@@ -104,6 +105,7 @@ class Settings(BaseModel):
         return cls(
             environment=os.getenv("PARKING_ENV", "production"),
             pending_entry_timeout_seconds=os.getenv("PARKING_ENTRY_TIMEOUT_SECONDS", "300"),
+            tiered_ils=os.getenv("PARKING_TIERED_ILS", "false"),
             hourly_rate=os.getenv("PARKING_HOURLY_RATE") or None,
             grace_seconds=os.getenv("PARKING_GRACE_SECONDS", "0"),
             auth_principals=json.loads(os.getenv("PARKING_AUTH_PRINCIPALS", "[]")),

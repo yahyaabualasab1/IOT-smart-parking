@@ -33,6 +33,7 @@ type GateEvent = { action: string; status: string; at: string; expires_at: strin
 export interface Gate {
   id: 'entrance' | 'exit'
   logical_state: string
+  controller_state?: string | null
   pending: GateEvent | null
   acknowledgement: GateEvent | null
   updated_at: string | null
@@ -43,6 +44,7 @@ export interface Device {
   id: string
   state: DeviceState
   last_seen_at: string | null
+  probe?: 'usb' | 'http' | null
   evidence: 'service' | 'broker' | 'heartbeat' | 'capture'
 }
 
@@ -54,6 +56,7 @@ export interface Overview {
   activity: Activity[]
   active_sessions: number
   gate_details_allowed: boolean
+  tiered_ils?: boolean
   environment: string
   device_mode: 'unknown' | 'simulated' | 'physical'
 }

@@ -19,7 +19,7 @@ router = APIRouter(prefix="/api/v1/dashboard", tags=["Dashboard"])
 def read_overview(request: Request, response: Response, db: Session = Depends(get_db),
                   principal: Principal = Depends(read_access)):
     response.headers["Cache-Control"] = "no-store"
-    return overview(db, request.app.state.mqtt_bridge, request.app.state.settings, principal.role)
+    return overview(db, request.app.state.mqtt_bridge, request.app.state.settings, principal.role, request.app.state.bench_monitor)
 
 
 def _origin_allowed(socket: WebSocket) -> bool:
@@ -53,7 +53,7 @@ async def dashboard_live(socket: WebSocket):
         def snapshot():
             state = socket.app.state
             with state.session_factory() as db:
-                return overview(db, state.mqtt_bridge, state.settings, principal.role).model_dump_json()
+                return overview(db, state.mqtt_bridge, state.settings, principal.role, state.bench_monitor).model_dump_json()
 
         previous = await run_in_threadpool(snapshot)
         await socket.send_json({"type": "ready"})

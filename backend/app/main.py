@@ -19,9 +19,11 @@ from app.security import read_access
 from app.services.mqtt_bridge import MqttBridge
 from app.services.real_anpr import RealANPR
 from app.services.worker import TimeoutWorker
+from app.services.bench_monitor import start_monitor
 
 
 def create_app(settings: Settings | None = None, session_factory=SessionLocal):
+    use_local_monitor = settings is None and session_factory is SessionLocal
     settings = settings if settings is not None else Settings.from_env()
     worker = TimeoutWorker(session_factory, settings)
     mqtt_bridge = MqttBridge(settings, session_factory) if settings.mqtt_enabled else None
@@ -33,9 +35,18 @@ def create_app(settings: Settings | None = None, session_factory=SessionLocal):
                 await worker.start()
             if mqtt_bridge is not None:
                 await mqtt_bridge.start()
+            app.state.bench_monitor = start_monitor(settings) if use_local_monitor else None
+            monitor = app.state.bench_monitor
+            if monitor is not None and monitor.config.unloaded_demo:
+                import asyncio
+                from app.services.bench_auto import BenchAuto
+                monitor.automation = BenchAuto(app, monitor.config)
+                monitor.automation.task = asyncio.create_task(monitor.automation.run())
             yield
         finally:
             try:
+                if app.state.bench_monitor is not None:
+                    await app.state.bench_monitor.stop()
                 if mqtt_bridge is not None:
                     await mqtt_bridge.stop()
             finally:
@@ -47,6 +58,7 @@ def create_app(settings: Settings | None = None, session_factory=SessionLocal):
         version="1.0.0",
         lifespan=lifespan,
     )
+    app.state.bench_monitor = None
     app.state.settings = settings
     app.state.session_factory = session_factory
     app.state.timeout_worker = worker

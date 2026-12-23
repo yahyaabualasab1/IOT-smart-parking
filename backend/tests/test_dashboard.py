@@ -85,3 +85,36 @@ def test_authenticated_websocket_notifies_of_database_change(engine):
                               headers={"Authorization": f"Bearer {viewer}", "Origin": "http://localhost:5173"})
         assert response.headers["access-control-allow-origin"] == "http://localhost:5173"
         assert response.json()["spaces"][3]["logical_status"] == "AVAILABLE"
+
+
+def test_bench_reports_are_live_and_do_not_change_gate_records(engine, monkeypatch):
+    from app.services import bench_monitor as bench
+
+    app, _ = fixture(engine)
+    clock = [20]
+    monkeypatch.setattr(bench, "monotonic", lambda: clock[0])
+    monitor = bench.BenchMonitor(bench.BenchConfig(entrance="192.168.0.10", exit="192.168.0.11", port="COM9"))
+    with TestClient(app) as client:
+        app.state.bench_monitor = monitor
+
+        def read():
+            view = client.get("/api/v1/dashboard/overview", headers=ADMIN).json()
+            return view["gates"][0], {d["id"]: d["state"] for d in view["devices"]}
+
+        initial, _ = read()
+        monitor.record("gate-01", {"entrance": "OPEN", "exit": "CLOSED"})
+        monitor.record("cam-exit-01", True)
+        monitor.record("cam-entrance-01", False)
+        gate, devices = read()
+        assert gate["controller_state"] == "OPEN"
+        assert gate["logical_state"] == initial["logical_state"]
+        assert gate["acknowledgement"] is None
+        assert devices["cam-exit-01"] == devices["gate-01"] == "online"
+        assert devices["cam-entrance-01"] == "offline"
+        monitor.record("gate-01", None)
+        gate, devices = read()
+        assert gate["controller_state"] == "UNKNOWN" and devices["gate-01"] == "stale"
+        clock[0] += 8
+        assert read()[1]["cam-exit-01"] == "offline"
+        monitor.record("cam-exit-01", True)
+        assert read()[1]["cam-exit-01"] == "online"

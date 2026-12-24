@@ -267,7 +267,7 @@ Use the real ANPR .env.mqtt profile, local broker, PARK bridge and physical
 monitor. Do not start bench_cycle.py, camera_bridge submission or another
 gate driver in parallel.
 
-Show a synthetic test plate at the entrance when P1 is available. Two matching
+Show a synthetic test plate at the entrance when P1 is available. Three matching
 readings from different frames and backend authorization request OPEN. Remove
 the card completely. At least five seconds after the OPEN acknowledgement,
 three successive distinct valid frames with a changed scene and no detected

@@ -19,6 +19,15 @@ def background(n):
     return cv2.imencode(".jpg", gray)[1].tobytes()
 
 
+def test_bright_screen_recovers_thin_text_but_rejects_blank():
+    from app.services.plate_image import _screen_crop
+    image = np.full((240, 320), 28, np.uint8)
+    cv2.rectangle(image, (35, 22), (280, 130), 250, -1)
+    assert _screen_crop(image) is None
+    cv2.putText(image, "ABC0123", (45, 96), cv2.FONT_HERSHEY_SIMPLEX, 1.6, 140, 3)
+    assert _screen_crop(image) is not None
+
+
 def test_failed_or_frozen_frames_never_clear():
     original = auto.scene(background(0))
     assert not auto.removed(None, None, original)
@@ -88,6 +97,8 @@ def test_two_complete_cycles(engine, monkeypatch):
             if positions[direction] == "OPEN":
                 return background(n % 20), SimpleNamespace(status="NO_MATCH")
             frame = jpeg[:2] + bytes([255, 254, 0, 3, n]) + jpeg[2:]
+            if n < 2:
+                return frame, SimpleNamespace(source="real", status="RECOGNIZED", plate_number="AB8234")
             return frame, SimpleNamespace(source="real", status="RECOGNIZED", plate_number="AB1234")
         worker.sample = sample
         timer = iter(range(200))

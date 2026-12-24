@@ -33,6 +33,34 @@ def _iou(a, b):
     return shared / (aw * ah + bw * bh - shared)
 
 
+def _screen_crop(gray):
+    """Recover a bright phone display when the edge mask merges thin strokes."""
+    if gray.shape[1] > 640:
+        return None
+    mask = cv2.threshold(gray, 190, 255, cv2.THRESH_BINARY)[1]
+    contours, _ = cv2.findContours(mask, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
+    for contour in sorted(contours, key=cv2.contourArea, reverse=True)[:3]:
+        if not gray.size * 0.08 <= cv2.contourArea(contour) <= gray.size * 0.85:
+            continue
+        poly = cv2.approxPolyDP(contour, 0.035 * cv2.arcLength(contour, True), True)
+        if len(poly) != 4 or not cv2.isContourConvex(poly):
+            continue
+        crop = _rectified_crop(gray, poly)
+        if crop is None:
+            continue
+        low, median = np.percentile(crop, (5, 50))
+        if median >= 220 and median - low >= 35:
+            return crop
+    return None
+
+
+def _ocr_input(crop):
+    crop = cv2.normalize(crop, None, 0, 255, cv2.NORM_MINMAX)
+    height, width = crop.shape
+    crop = cv2.resize(crop, (round(width * 64 / height), 64), interpolation=cv2.INTER_CUBIC)
+    return cv2.cvtColor(crop, cv2.COLOR_GRAY2BGR)
+
+
 def plate_crops(jpeg: bytes):
     image = cv2.imdecode(np.frombuffer(jpeg, dtype=np.uint8), cv2.IMREAD_COLOR)
     if image is None:
@@ -60,11 +88,11 @@ def plate_crops(jpeg: bytes):
         lo, hi = np.percentile(crop, (10, 90))
         if hi - lo < 24:
             continue
-        crop = cv2.normalize(crop, None, 0, 255, cv2.NORM_MINMAX)
-        height, width = crop.shape
-        crop = cv2.resize(crop, (round(width * 64 / height), 64), interpolation=cv2.INTER_CUBIC)
-        crops.append(cv2.cvtColor(crop, cv2.COLOR_GRAY2BGR))
+        crops.append(_ocr_input(crop))
         boxes.append(box)
         if len(crops) == 4:
             break
+    screen = _screen_crop(gray)
+    if screen is not None and len(crops) < 4:
+        crops.append(_ocr_input(screen))
     return crops

@@ -147,8 +147,12 @@ class BenchAuto:
                     last = None
                     continue
                 key = (direction, result.plate_number, session["id"] if session else None)
-                if last is None or last[0] != key or last[1] == frame or monotonic() - last[2] > 4:
-                    last = key, frame, monotonic()
+                now = monotonic()
+                if last is None or last[0] != key or now - last[2] > 4 or frame in last[1]:
+                    last = key, [frame], now
+                    continue
+                if len(last[1]) == 1:
+                    last[1].append(frame)
                     continue
                 if self.stopping.is_set():
                     return

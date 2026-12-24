@@ -1,0 +1,261 @@
+[
+  {
+    "id": "a1b2c3d400000000",
+    "type": "tab",
+    "label": "P1 • Parking monitor",
+    "disabled": false,
+    "info": "Read-only MQTT + viewer API. See README.md for the observer library and local setup."
+  },
+  {
+    "id": "a1b2c3d400000001",
+    "z": "a1b2c3d400000000",
+    "type": "mqtt in",
+    "name": "P1  •  MQTT telemetry",
+    "x": 160,
+    "y": 80,
+    "wires": [
+      [
+        "a1b2c3d400000002"
+      ]
+    ],
+    "topic": "parking/v1/spaces/P1/telemetry",
+    "qos": "1",
+    "datatype": "json",
+    "broker": "a1b2c3d400000010",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0
+  },
+  {
+    "id": "a1b2c3d400000002",
+    "z": "a1b2c3d400000000",
+    "type": "function",
+    "name": "Validate & measure occupancy",
+    "x": 470,
+    "y": 80,
+    "wires": [],
+    "func": "if(global.get('p1').sample(msg.topic,msg.payload,msg.retain)) {\n    node.status({fill:'green',shape:'dot',text:msg.payload.sensor_status})\n}\nreturn null;",
+    "outputs": 1,
+    "initialize": "",
+    "finalize": "",
+    "libs": []
+  },
+  {
+    "id": "a1b2c3d400000003",
+    "z": "a1b2c3d400000000",
+    "type": "status",
+    "name": "MQTT connection",
+    "x": 160,
+    "y": 150,
+    "wires": [
+      [
+        "a1b2c3d400000004"
+      ]
+    ],
+    "scope": [
+      "a1b2c3d400000001"
+    ]
+  },
+  {
+    "id": "a1b2c3d400000004",
+    "z": "a1b2c3d400000000",
+    "type": "function",
+    "name": "Track broker link",
+    "x": 430,
+    "y": 150,
+    "wires": [],
+    "func": "global.get('p1').mqtt(msg.status.fill==='green'); return null;",
+    "outputs": 1,
+    "initialize": "",
+    "finalize": "",
+    "libs": []
+  },
+  {
+    "id": "a1b2c3d400000005",
+    "z": "a1b2c3d400000000",
+    "type": "inject",
+    "name": "Every 3 seconds",
+    "x": 160,
+    "y": 230,
+    "wires": [
+      [
+        "a1b2c3d400000006"
+      ]
+    ],
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "3",
+    "once": true,
+    "onceDelay": 0.2,
+    "payloadType": "date"
+  },
+  {
+    "id": "a1b2c3d400000006",
+    "z": "a1b2c3d400000000",
+    "type": "function",
+    "name": "GET device health • viewer",
+    "x": 460,
+    "y": 230,
+    "wires": [],
+    "func": "await global.get('p1').poll(); return null;",
+    "outputs": 1,
+    "initialize": "",
+    "finalize": "",
+    "libs": []
+  },
+  {
+    "id": "a1b2c3d400000007",
+    "z": "a1b2c3d400000000",
+    "type": "inject",
+    "name": "Watchdog • 1 s",
+    "x": 160,
+    "y": 310,
+    "wires": [
+      [
+        "a1b2c3d400000008"
+      ]
+    ],
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "1",
+    "once": true,
+    "onceDelay": 0.2,
+    "payloadType": "date"
+  },
+  {
+    "id": "a1b2c3d400000008",
+    "z": "a1b2c3d400000000",
+    "type": "function",
+    "name": "Faults & recovery • 15 s",
+    "x": 450,
+    "y": 310,
+    "wires": [
+      [
+        "a1b2c3d400000009"
+      ]
+    ],
+    "func": "const observer=global.get('p1');\nconst changes=observer.tick();\nif(changes.length) {\n    node.status({fill:'blue',shape:'dot',text:changes.at(-1).id+' / '+changes.at(-1).value});\n    observer.save();\n    return [changes.map(payload=>({payload}))];\n}\nreturn null;",
+    "outputs": 1,
+    "initialize": "",
+    "finalize": "",
+    "libs": []
+  },
+  {
+    "id": "a1b2c3d400000009",
+    "z": "a1b2c3d400000000",
+    "type": "debug",
+    "name": "State changes",
+    "x": 740,
+    "y": 310,
+    "wires": [],
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "payload",
+    "targetType": "msg"
+  },
+  {
+    "id": "a1b2c3d400000010",
+    "type": "mqtt-broker",
+    "name": "P1 • read only",
+    "broker": "127.0.0.1",
+    "port": "18883",
+    "clientid": "nr-p1-observer-local",
+    "autoConnect": true,
+    "usetls": false,
+    "protocolVersion": "4",
+    "keepalive": "30",
+    "cleansession": true,
+    "autoUnsubscribe": true
+  },
+  {
+    "id": "a1b2c3d400000011",
+    "z": "a1b2c3d400000000",
+    "type": "inject",
+    "name": "Every 10 seconds",
+    "x": 160,
+    "y": 390,
+    "wires": [
+      [
+        "a1b2c3d400000012"
+      ]
+    ],
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "10",
+    "once": true,
+    "onceDelay": 0.2,
+    "payloadType": "date"
+  },
+  {
+    "id": "a1b2c3d400000012",
+    "z": "a1b2c3d400000000",
+    "type": "function",
+    "name": "Save local history",
+    "x": 430,
+    "y": 390,
+    "wires": [],
+    "func": "global.get('p1').save(); return null;",
+    "outputs": 1,
+    "initialize": "",
+    "finalize": "",
+    "libs": []
+  },
+  {
+    "id": "a1b2c3d400000013",
+    "z": "a1b2c3d400000000",
+    "type": "http in",
+    "name": "GET /api/status",
+    "x": 160,
+    "y": 480,
+    "wires": [
+      [
+        "a1b2c3d400000014"
+      ]
+    ],
+    "url": "/status",
+    "method": "get",
+    "upload": false,
+    "swaggerDoc": ""
+  },
+  {
+    "id": "a1b2c3d400000014",
+    "z": "a1b2c3d400000000",
+    "type": "function",
+    "name": "Occupancy • last hour",
+    "x": 450,
+    "y": 480,
+    "wires": [
+      [
+        "a1b2c3d400000015"
+      ]
+    ],
+    "func": "msg.payload=global.get('p1').snapshot();\nmsg.headers={'Cache-Control':'no-store'};\nreturn msg;",
+    "outputs": 1,
+    "initialize": "",
+    "finalize": "",
+    "libs": []
+  },
+  {
+    "id": "a1b2c3d400000015",
+    "z": "a1b2c3d400000000",
+    "type": "http response",
+    "name": "Dashboard JSON",
+    "x": 750,
+    "y": 480,
+    "wires": [],
+    "statusCode": "",
+    "headers": {}
+  }
+]

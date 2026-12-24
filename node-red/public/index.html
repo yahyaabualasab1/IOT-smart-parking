@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>مراقبة المواقف | Node-RED</title>
+<link rel="stylesheet" href="monitor.css">
+<header><nav><strong><b class="logo">P</b> المواقف الذكية</strong><span class="tag" dir="ltr">Node-RED</span>
+<a href="/red/" target="_blank" rel="noopener">مخطط التدفق ↗</a><a href="http://127.0.0.1:5174" target="_blank" rel="noopener">النظام الرئيسي ↗</a></nav></header>
+<main>
+<div class="heading"><div><small id="mode">قراءة فقط</small><h1>مراقبة الموقف <bdi>P1</bdi></h1></div><span id="clock">جارٍ الاتصال…</span></div>
+<div id="fail" role="alert" hidden>انقطع الاتصال بخدمة المراقبة. البيانات المعروضة هي آخر حالة مستلمة.</div>
+<div id="alert" role="status"></div>
+<section class="cards">
+<article><label>قراءة الحساس</label><strong id="sensor">—</strong><small id="last">—</small></article>
+<article><label>حالة الموقف بالنظام</label><strong id="space">—</strong><small>حسب خادم المواقف</small></article>
+<article><label>نسبة الإشغال</label><strong id="pct">—</strong><small id="known">آخر ساعة</small></article>
+<article><label>مرّات الإشغال</label><strong id="count">—</strong><small>من فارغ إلى مشغول خلال ساعة</small></article>
+</section>
+<div class="layout">
+<article class="timeline"><div class="row"><h2>الإشغال خلال آخر ساعة</h2><small>كل عمود دقيقة</small></div>
+<div id="chart" dir="ltr"></div>
+<div class="axis" dir="ltr"><span>قبل ساعة</span><span>قبل ٣٠ دقيقة</span><span>الآن</span></div>
+<div class="legend"><span>مشغول</span><span>فارغ</span><span>بدون بيانات</span></div>
+</article>
+<article class="devices"><div class="row"><h2>اتصال الأجهزة والخدمات</h2><small id="total"></small></div><div id="deviceList"></div>
+<h3>آخر حالة من لوحة البوابات</h3><div class="row" id="gates"></div><small>لا يوجد حساس يؤكد الوضع الفعلي للبوابة.</small></article>
+<article class="log"><div class="row"><h2>سجل التغييرات والتنبيهات</h2><select id="filter" aria-label="تصفية الأحداث"><option value="all">كل الأحداث</option><option value="faults">الأعطال</option><option value="p1">الحساس</option></select></div><div id="events"></div></article>
+</div>
+<footer>مراقبة محلية للقراءة فقط · تُستثنى فترات انقطاع البيانات من نسبة الإشغال · آخر ٨٠ تغييراً في السجل</footer>
+</main>
+<script src="monitor.js"></script>
+</html>

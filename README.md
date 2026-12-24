@@ -8,6 +8,7 @@ A smart parking prototype that combines a live operations dashboard, a parking A
 
 ## What is included
 
+- **[Node-RED monitor](node-red/README.md)** — Read-only P1 telemetry, device health, outage alerts and occupancy statistics. Includes a local Arabic dashboard and an isolated MQTT smoke test.
 - **Dashboard** — React, TypeScript, and Vite interface for parking spaces, sessions, devices, and operations.
 - **Backend** — FastAPI service with SQLite and Alembic migrations, role based bearer authentication, parking sessions, availability checks, and optional camera and MQTT features.
 - **Firmware and simulators** — ESP32 examples for parking sensors and gate control, plus local camera, gate, and MQTT simulators.

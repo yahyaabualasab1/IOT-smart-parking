@@ -1,0 +1,1 @@
+{"name":"parking-p1-observer","version":"1.0.0","private":true,"scripts":{"start":"node node_modules/node-red/red.js --settings settings.js --userDir .runtime","test":"node --test test.cjs"},"dependencies":{"node-red":"5.0.12"}}

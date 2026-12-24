@@ -1,6 +1,25 @@
 # ESP32 firmware and Wokwi validation
 
-The project has separate ESP32 PARK and GATE sketches. The circuit diagrams and GPIO assignments are unchanged from the original simulations. See the [Phase 6 report](PHASE6_VALIDATION.md) for the status of each build and runtime check.
+The project has separate ESP32 PARK and GATE sketches. The [Phase 6 report](PHASE6_VALIDATION.md) records earlier builds. The following standalone tests were run later in Wokwi with the sketches in this workspace.
+
+## Classroom demo
+
+Open [PARK](https://wokwi.com/projects/484331157835823105) and [GATE](https://wokwi.com/projects/484331178579803137) in separate tabs and press Play in each. Both public projects include the demo code and diagrams. GATE includes ESP32Servo. Zoom out over the circuit if the serial monitor covers the lower components.
+
+For the Arabic walkthrough, [download the demo archive](Smart-Parking-Wokwi.zip?raw=true), extract it and open `Wokwi.html` in a browser. The guide also includes copy buttons for the commands and source files. To rebuild the archive from the repository root, run `py scripts/package_wokwi.py docs/Smart-Parking-Wokwi.zip`.
+
+The display diagrams preserve the GPIO connections, label the sensors and servos and hide selected wires. All four sensors start at 30 cm. The repository's original PARK diagram has different starting distances. The serial monitor lists changed observations and reports totals across all four spaces.
+
+| Test | Expected | Observed in Wokwi |
+| --- | --- | --- |
+| Start PARK at 30 cm | Four green LEDs | 4 empty, 0 occupied, 0 unknown |
+| Set P1 to 10 cm | Only P1 red | P1 measured 10.22 cm, 3 empty, 1 occupied |
+| Set P2, P3 and P4 to 10 cm in order | One more red LED per change | Occupied count rose to 2, 3 and 4, with 0 unknown |
+| Restore P1 through P4 to 30 cm in order | Each corresponding LED turns green | Empty count rose to 1, 2, 3 and 4. P1 measured 30.52 cm and P2 through P4 measured 30.47 cm. Final counts were 4 empty, 0 occupied, 0 unknown |
+| Send ENTRY_OPEN then ENTRY_CLOSE | Only the orange servo moves | Entrance opened then closed, exit stayed closed |
+| Send EXIT_OPEN then EXIT_CLOSE and STATUS | Only the blue servo moves, both finish closed | Exit opened then closed, final status CLOSED for both |
+
+Both standalone and MQTT variants compiled locally for generic ESP32. These Wokwi tests used standalone firmware, with serial commands substituting for the gate controller's network inputs. They do not verify live MQTT, camera recognition, vehicle passage, physical barrier clearance or billing.
 
 ## Compile on Windows
 
@@ -27,7 +46,7 @@ $esp32Index = 'https://espressif.github.io/arduino-esp32/package_esp32_index.jso
 
 ## Standalone simulation
 
-1. Make a working copy of the [original PARK project](https://wokwi.com/projects/481691002013007873) and [original GATE project](https://wokwi.com/projects/481691865405500417), or create separate ESP32 Arduino projects. Replace `sketch.ino`, `diagram.json` and `libraries.txt` in each Wokwi project using the matching directory under `firmware`. Leave `mqtt_local.h` out of both projects. Keep the original Wokwi projects available as a reference.
+1. Use the [classroom demo links](#classroom-demo) above. To recreate the demos in new ESP32 Arduino projects, use the corresponding PARK and GATE folders from the archive. Keep `mqtt_local.h` and all credentials out of public projects.
 2. Run PARK. Open its serial monitor. Change P1’s virtual HC-SR04 distance from 30 cm to 10 cm and back to 30 cm. Verify `EMPTY`, `OCCUPIED`, `EMPTY` and green, red, green in that order. Repeat for P2 through P4 and check that each change affects the corresponding bay only. If a missing echo can be produced, check `UNKNOWN` and both LEDs off for that bay in standalone mode.
 3. Run GATE. Open its serial monitor at 115200 and send `STATUS`, `ENTRY_OPEN`, `ENTRY_CLOSE`, `EXIT_OPEN`, `EXIT_CLOSE`, and `STATUS`, one command per line. Check that each command moves only the intended servo and both gates finish closed.
 

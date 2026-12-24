@@ -106,6 +106,7 @@ void loop() {
   lastRead = millis();
 #endif
   int emptyCount = 0, occupiedCount = 0, unknownCount = 0;
+  bool printSummary = false;
   for (int i = 0; i < 4; ++i) {
     float cm = readDistance(i);
     bool valid = cm >= 1.9 && cm <= 401.0;
@@ -120,16 +121,32 @@ void loop() {
     digitalWrite(RED[i], occupied ? HIGH : LOW);
     digitalWrite(GREEN[i], valid && !occupied ? HIGH : LOW);
 #endif
+    if (!valid) ++unknownCount;
+    else if (occupied) ++occupiedCount;
+    else ++emptyCount;
+#if !PARKING_USE_MQTT
+    // Keep the Wokwi monitor readable while still sampling every cycle.
+    static int lastCm[4] = {-2, -2, -2, -2};
+    static bool lastOccupied[4]{};
+    int rounded = valid ? (int)(cm + 0.5f) : -1;
+    if (lastCm[i] == rounded && lastOccupied[i] == occupied) {
+      delay(60);
+      continue;
+    }
+    lastCm[i] = rounded;
+    lastOccupied[i] = occupied;
+#endif
+    printSummary = true;
     if (!valid) {
-      ++unknownCount;
       Serial.printf("%s: %s\n", SPACES[i], state);
     } else {
-      occupied ? ++occupiedCount : ++emptyCount;
       Serial.printf("%s: %s | %.2f cm\n", SPACES[i], state, cm);
     }
     delay(60);
   }
-  Serial.printf("EMPTY: %d | OCCUPIED: %d | UNKNOWN: %d\n\n", emptyCount, occupiedCount, unknownCount);
+  if (printSummary) {
+    Serial.printf("EMPTY: %d | OCCUPIED: %d | UNKNOWN: %d\n\n", emptyCount, occupiedCount, unknownCount);
+  }
 #if !PARKING_USE_MQTT
   delay(500);
 #endif

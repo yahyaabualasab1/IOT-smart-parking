@@ -6,6 +6,19 @@ supervised testing with unloaded servo shafts only.
 
 A smart parking prototype that combines a live operations dashboard, a parking API, device messaging, and ESP32 firmware. It models parking availability and entry/exit workflows, with camera based number plate recognition and MQTT telemetry for connected devices.
 
+## Wokwi simulations
+
+Open either public demo and press **▶ Start the simulation**. Both run in your browser without hardware or a local server.
+
+| Demo | What to try |
+| --- | --- |
+| [PARK · Four parking spaces (P1–P4)](https://wokwi.com/projects/484331157835823105) | Click a sensor and change its distance from 30 cm to 10 cm, then back to 30 cm. Its LED changes from green to red and back. Watch the totals in the Serial Monitor. |
+| [GATE · Entry and exit servos](https://wokwi.com/projects/484331178579803137) | In the Serial Monitor, send `ENTRY_OPEN`, `ENTRY_CLOSE`, `EXIT_OPEN`, `EXIT_CLOSE` and `STATUS` one at a time. The orange arm controls entry and the blue arm controls exit. |
+
+These standalone demos use simulated distances and manual gate commands. They run independently of the cameras, MQTT broker and Node-RED dashboard.
+
+[Test results](docs/WOKWI_VALIDATION.md#classroom-demo) · [Download the demo files and Arabic guide](docs/Smart-Parking-Wokwi.zip?raw=true)
+
 ## What is included
 
 - **[Node-RED monitor](node-red/README.md)** — Read-only P1 telemetry, device health, outage alerts and occupancy statistics. Includes a local Arabic dashboard and an isolated MQTT smoke test.
